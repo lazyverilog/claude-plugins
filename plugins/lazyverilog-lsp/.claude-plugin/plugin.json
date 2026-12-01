@@ -1,7 +1,7 @@
 {
   "name": "lazyverilog-lsp",
   "description": "SystemVerilog/Verilog language server (LazyVerilog) for code intelligence",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "author": {
     "name": "LazyVerilog Contributors",
     "url": "https://github.com/lazyverilog"
@@ -11,13 +11,18 @@
   "license": "MIT",
   "lspServers": {
     "lazyverilog": {
-      "command": "lazyverilog-lsp",
+      "command": "npx",
+      "args": [
+        "-y",
+        "lazyverilog-lsp"
+      ],
       "extensionToLanguage": {
         ".sv": "systemverilog",
         ".svh": "systemverilog",
         ".v": "verilog",
         ".vh": "verilog"
-      }
+      },
+      "startupTimeout": 120000
     }
   }
 }

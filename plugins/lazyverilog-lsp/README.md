@@ -8,35 +8,16 @@ SystemVerilog and Verilog.
 
 `.sv`, `.svh` (SystemVerilog), `.v`, `.vh` (Verilog)
 
-## Install the server
+## Requirements
 
-The plugin starts `lazyverilog-lsp` from your `PATH`; it does not download it. Get the binary for
-your platform from the [latest release](https://github.com/lazyverilog/LazyVerilog/releases/latest)
-and save it as `lazyverilog-lsp` (`lazyverilog-lsp.exe` on Windows) in a folder on `PATH`.
+Node.js 20 or newer (`npx` on `PATH`). Nothing else: the plugin starts the server with
+`npx -y lazyverilog-lsp`, which downloads the latest
+[LazyVerilog release](https://github.com/lazyverilog/LazyVerilog/releases/latest) for your platform on
+first use, checks its SHA-256 against the digest GitHub records, and caches it. Each start checks for
+a newer release; offline, the newest cached server runs. See
+[lazyverilog-npm](https://github.com/lazyverilog/lazyverilog-npm) for details.
 
-| Platform | Asset |
-|----------|-------|
-| Linux x64 | `lazyverilog-lsp-<version>-linux-x64-static` |
-| Linux arm64 | `lazyverilog-lsp-<version>-linux-arm64-static` |
-| macOS Apple silicon | `lazyverilog-lsp-<version>-darwin-arm64` |
-| macOS Intel | `lazyverilog-lsp-<version>-darwin-x64` |
-| Windows x64 | `lazyverilog-lsp-<version>-windows-x64.exe` |
-
-Linux and macOS, for example:
-
-```bash
-V=v2.3.1   # the latest release tag
-curl -fLo ~/.local/bin/lazyverilog-lsp \
-  "https://github.com/lazyverilog/LazyVerilog/releases/download/$V/lazyverilog-lsp-$V-linux-x64-static"
-chmod +x ~/.local/bin/lazyverilog-lsp
-lazyverilog-lsp --version
-```
-
-GitHub shows each asset's SHA-256 on the release page; compare it with `sha256sum` (Linux) or
-`shasum -a 256` (macOS). On macOS, if Gatekeeper blocks the binary, run
-`xattr -d com.apple.quarantine ~/.local/bin/lazyverilog-lsp`.
-
-Start `claude` from a shell where `lazyverilog-lsp --version` works.
+Platforms: Linux x64/arm64, macOS x64/arm64, Windows x64.
 
 ## Install the plugin
 
@@ -55,5 +36,8 @@ Without one the server indexes the workspace folder. See
 
 ## Troubleshooting
 
-`Executable not found in $PATH: "lazyverilog-lsp"` in the `/plugin` Errors tab means the binary is
-not on the `PATH` of the shell that started Claude Code.
+- `Executable not found in $PATH: "npx"` in the `/plugin` Errors tab: install Node.js 20 or newer and
+  start Claude Code from a shell where `npx --version` works.
+- The first start downloads the server (about 10 MB), so it can take a few seconds.
+- No access to github.com: the download fails and the server does not start. Run
+  `npx -y lazyverilog-lsp --version` in a terminal to see the error.
